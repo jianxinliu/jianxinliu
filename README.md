@@ -32,7 +32,6 @@
 - **[flow](https://github.com/jianxinliu/flow)** · `Swift` · `SwiftUI` — macOS 置顶浮动窗口，最多 5 个任务，专注于当下这一件。
 - **[jarvis](https://github.com/jianxinliu/jarvis)** · `Python` — 类操作系统的个人助理平台：启动台、应用动态装卸、每个应用独立路由前缀。
 - **[daily-trace](https://github.com/jianxinliu/daily-trace)** · `Tauri 2` · `Vue 3` — 本地笔记与持续任务跟踪，按日期自动归档。
-- **[LogMind](https://github.com/jianxinliu/LogMind)** · `TypeScript` — 日报周报自动生成，AI provider 与 prompt 都可替换。
 
 ### 协议与底层笔记
 
