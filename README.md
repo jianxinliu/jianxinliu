@@ -27,6 +27,7 @@
 
 ### 工具与应用
 
+- **[claude-plugins](https://github.com/jianxinliu/claude-plugins)** · `TypeScript` — Claude 桌面端的插件集，仓库根目录就是 marketplace。一个插件是侧边栏会话面板，管分区、看上下文用量；一个把回复渲染成图表、架构图、时序图，能导出 PNG。
 - **[earth-3d](https://github.com/jianxinliu/earth-3d)** · `three.js` — 一个 HTML 文件就能跑的 3D 地球，没有构建步骤，[线上能玩](https://earth.sdx88.com)。
 - **[Folio / a5print](https://github.com/jianxinliu/a5print)** · `Python` — 把 EPUB 或 GitHub 上的开源书排成 A5 版心，再拼成骑马钉拿去打印装订。
 - **[flow](https://github.com/jianxinliu/flow)** · `Swift` · `SwiftUI` — macOS 上的置顶小窗，最多放 5 个任务。
