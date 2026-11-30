@@ -40,7 +40,7 @@ THEMES = {
 
 def banner(t):
     b0, b1 = t["bg"]
-    name, tagline, meta = "xiawan", "给 AI agent 造能落地的底座", "Python · TypeScript · Go · Java · Swift · Vue"
+    name, tagline, meta = "xiawan", "给 AI agent 补基础设施", "Python · TypeScript · Go · Java · Swift · Vue"
 
     # 头图只留排版：右侧留白，视觉重量交给正文的关系图
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="xiawan — {tagline}">
