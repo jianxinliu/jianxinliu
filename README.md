@@ -55,6 +55,30 @@
 
 早年的 Java、Go 练习仓库都还在，没删。
 
+### 近三年，按阶段拆开
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/timeline-light.svg">
+  <img src="assets/timeline-light.svg" alt="2023.12 到 2026.12 的提交节奏，以及七个主线阶段" width="100%">
+</picture>
+
+4k+ 次提交、80+ 个仓库，多数在企业侧。下面只写做了哪类工作，不写具体项目。
+
+| 时间段 | 主线 | 具体做了什么 |
+| --- | --- | --- |
+| 2023.12 — 2024.03 | 代理线路平台 | 线路创建与连接的 v2 结构、线路模板与资源描述接口，配套运营后台 |
+| 2024.04 — 2024.09 | 移动端 H5 广告 SDK | 真机适配、点击链路、设备匹配、限流与地理信息，连后台配置台一起做 |
+| 2024.10 — 2024.11 | 分账报表系统 | 收入分成口径、数据同步、金额精度 |
+| 2024.12 — 2025.05 | 节奏放缓 | 只剩零星的采集项维护与线路续期，产出明显变少 |
+| 2025.06 — 2026.03 | 广告 SDK 平台化 | 投放效果调优、包名策略、动态下发、WebView 容器 |
+| 2026.04 — 2026.08 | 内容站与自动化 | SEO 文章生成、邮件与投诉处理自动化、原生 SDK、SOCKS5 代理、MCP daemon |
+| 2026.09 — 现在 | agent 基础设施 | 凭证分发、数据库入口、桌面插件、模型服务供应链的可用性验证 |
+
+个人侧同期就是上面「精选项目」里的那些：Quay、wellspring、cc-im-bridge、claude-plugins、nutrilens 等。
+
+统计口径：GitHub 提交记录，按作者去重；企业侧只保留能力描述，不含项目、域名与业务指标。
+
 ---
 
 ## 写作
