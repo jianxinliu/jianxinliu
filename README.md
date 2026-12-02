@@ -4,9 +4,9 @@
   <img src="assets/header-light.svg" alt="xiawan — 给 AI agent 补基础设施" width="100%">
 </picture>
 
-> 补的是 agent 碰不到的那几样东西：数据库、密钥、消息、部署。
+> agent 会写代码，但进不了我的数据库，也没有企业微信的账号。
 
-2025 年开始做，顺序是遇到什么缺什么就补什么。现在有四块，各自解决一个具体问题：
+2025 年起，从它最卡的地方开始补。先是数据库：它查不了表，于是有了 Quay。然后是密码，直接给它不安全，于是有了 wellspring。再往后是手机上的审批和部署，对应 cc-im-bridge 和 berth。四块都是自己写的。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/pillars-dark.svg">
@@ -20,27 +20,27 @@
 
 ### Agent 基础设施
 
-- **[Quay](https://github.com/jianxinliu/Quay)** · `Python` · `Apache-2.0` — 人和 agent 共用一个数据库工作台：人直接跑 SQL，agent 只能提变更，人点过才执行。查询、表结构、审批记录、图表导出都在一个窗口里。
-- **[wellspring](https://github.com/jianxinliu/wellspring)** · `Bun` · `TypeScript` — 凭证分发工具，编出来是一个二进制，能当 MCP、当 CLI 用，也有 Web 管理台。agent 拿得到密钥，看不到明文，PII 按敏感度分三档给。仓库里另有六篇调研：凭证网关、运行时隔离、MCP 的几种接法。
-- **[cc-im-bridge](https://github.com/jianxinliu/cc-im-bridge)** · `Node` — 在手机企微里跟电脑上的 Claude Code 会话对话，也能在手机上批准它要执行的命令。链路是企微机器人长连接、本机 Unix socket、会话钩子；没有第三方依赖，WebSocket 客户端是自己写的。
-- **[berth](https://github.com/jianxinliu/berth)** · `TypeScript` · `Docker` — 团队用的轻量 PaaS。一个镜像加一份 `app.yaml`，路由、登录、建库、定时任务、通知都不用自己接，每个应用分到一条固定路径。
+- **[Quay](https://github.com/jianxinliu/Quay)** · `Python` · `Apache-2.0` — 查数据的地方。我直接跑 SQL，agent 也能跑，但要改表就得把 SQL 提上来，我点过才执行。每次调用都记着：谁、什么语句、多少行、批没批。
+- **[wellspring](https://github.com/jianxinliu/wellspring)** · `Bun` · `TypeScript` — 密钥从环境变量里挪出来，交给一个本地服务管。agent 调用时只拿到句柄，签名在里面完成，它自己看不到原文。仓库里还放了六篇调研：凭证网关、运行时隔离、MCP 的几种接法。
+- **[cc-im-bridge](https://github.com/jianxinliu/cc-im-bridge)** · `Node` — 在外面的时候，手机企微里能看见电脑上的会话在干什么，它卡在一条命令上，我直接回一句批了。中间是企微长连接加一个本地 socket，没有第三方依赖，WebSocket 是自己写的。
+- **[berth](https://github.com/jianxinliu/berth)** · `TypeScript` · `Docker` — 写完打个镜像，丢进去就能用。路由、登录、数据库、定时任务、通知它都配好，我只需要写一份 `app.yaml`。
 
 ### 工具与应用
 
-- **[claude-plugins](https://github.com/jianxinliu/claude-plugins)** · `TypeScript` — Claude 桌面端的插件集，仓库根目录就是 marketplace。一个插件是侧边栏会话面板，管分区、看上下文用量；一个把回复渲染成图表、架构图、时序图，能导出 PNG。
-- **[earth-3d](https://github.com/jianxinliu/earth-3d)** · `three.js` — 一个 HTML 文件就能跑的 3D 地球，没有构建步骤，[线上能玩](https://earth.sdx88.com)。
-- **[Folio / a5print](https://github.com/jianxinliu/a5print)** · `Python` — 把 EPUB 或 GitHub 上的开源书排成 A5 版心，再拼成骑马钉拿去打印装订。
-- **[flow](https://github.com/jianxinliu/flow)** · `Swift` · `SwiftUI` — macOS 上的置顶小窗，最多放 5 个任务。
-- **[jarvis](https://github.com/jianxinliu/jarvis)** · `Python` — 个人助理平台，做得像个桌面系统：有启动台，应用能随时装上卸下，各自跑在一个路由前缀下。
-- **[daily-trace](https://github.com/jianxinliu/daily-trace)** · `Tauri 2` · `Vue 3` — 本地笔记加长期任务跟踪，按日期归档。
-- **[kid_db_query_helper](https://github.com/jianxinliu/kid_db_query_helper)** · `Node` — 2019 年写的 Web 版 SQL 查询分析器，路由是手写的。Quay 是同一件事的第二次尝试。
-- **[primary-school-math](https://github.com/jianxinliu/primary-school-math)** · `JavaScript` — 给小孩练四则运算的网页，打包成了 APK。
+- **[claude-plugins](https://github.com/jianxinliu/claude-plugins)** · `TypeScript` — 我自己用的桌面端插件，挂在 Claude 上。一个把会话按分区摆在侧栏，剩多少上下文一眼能看到；一个把回复里的表格、流程图、时序图渲染出来，图能存成 PNG。仓库根目录就是 marketplace，`claude plugin` 直接装。
+- **[earth-3d](https://github.com/jianxinliu/earth-3d)** · `three.js` — 一个 HTML 文件，双击打开就是一个能转的地球，不用构建。[线上能玩](https://earth.sdx88.com)。
+- **[Folio / a5print](https://github.com/jianxinliu/a5print)** · `Python` — 把 GitHub 上的开源书排成 A5，再拼成骑马钉的版式，打印出来对折装订就是一本。
+- **[flow](https://github.com/jianxinliu/flow)** · `Swift` · `SwiftUI` — macOS 上浮着的小窗，只放五条待办，别的都看不见。
+- **[jarvis](https://github.com/jianxinliu/jarvis)** · `Python` — 照着桌面系统做的：有启动台，应用能装能卸，各自有自己的路由前缀。
+- **[daily-trace](https://github.com/jianxinliu/daily-trace)** · `Tauri 2` · `Vue 3` — 记笔记、跟长期任务，一天一个文件，按日期归档。
+- **[kid_db_query_helper](https://github.com/jianxinliu/kid_db_query_helper)** · `Node` — 2019 年写的 Web 版 SQL 查询器，路由是手写分支拼的。Quay 算它的第二次尝试。
+- **[primary-school-math](https://github.com/jianxinliu/primary-school-math)** · `JavaScript` — 给孩子练四则运算的网页，打包成 APK 装在平板上。
 
 ### 自己实现过的底层
 
-- **[netty_domain_sniffer](https://github.com/jianxinliu/netty_domain_sniffer)** · `Java` · `Netty` — 在代理里从 TLS ClientHello 的 SNI 拿到目标域名，不接管后面的握手。Netty 自带的 `SniHandler` 会换成 `SslHandler`，代理场景用不了，所以自己实现了。
-- **[pm](https://github.com/jianxinliu/pm)** · `Java` — 照着 Spring 和 SpringBoot 写的玩具框架，只用 JDK，Web 服务器基于 NIO 自己实现。
-- **[goredis](https://github.com/jianxinliu/goredis)** · `Go` — 用 Go 写的简易 Redis，实现了部分命令，带 Web 端。
+- **[netty_domain_sniffer](https://github.com/jianxinliu/netty_domain_sniffer)** · `Java` · `Netty` — 在代理里从 ClientHello 读 SNI 拿域名，不碰后面的握手。Netty 自带的 `SniHandler` 会换成 `SslHandler`，代理场景用不了，只好自己写。
+- **[pm](https://github.com/jianxinliu/pm)** · `Java` — 照 Spring 写的玩具框架，只用 JDK，Web 服务器是 NIO 自己实现的。
+- **[goredis](https://github.com/jianxinliu/goredis)** · `Go` — 照 Redis 写的，支持一部分命令，带一个 Web 端。
 
 ---
 
@@ -48,12 +48,12 @@
 
 | 阶段 | 在做的事 |
 | --- | --- |
-| 2025 — 现在 | 给 agent 补基础设施：数据库入口、凭证、消息审批、部署；桌面端的会话面板和回复渲染插件也在这条线上 |
-| 2023 — 2024 | 全栈和桌面应用：Tauri、Wails、Vue 3、three.js |
+| 2025 — 现在 | agent 的基础设施：数据库、密钥、消息、部署，桌面端插件 |
+| 2023 — 2024 | 全栈和桌面：Tauri、Wails、Vue 3、three.js |
 | 2021 — 2023 | Go 微服务：go-zero、服务监控、PaaS 雏形 |
-| 2019 — 2021 | Java、Spring Cloud：写 starter、照着 Spring 写框架、文件系统模拟 |
+| 2019 — 2021 | Java / Spring Cloud：starter、照 Spring 写的框架、文件系统模拟 |
 
-早年的 Java、Go 练习仓库都还在，没删。
+早年的 Java、Go 练习仓库都还留着，没删。
 
 ### 近三年，按阶段拆开
 
@@ -81,12 +81,14 @@
 
 ---
 
+---
+
 ## 写作
 
-写实现细节多，写概念科普少：[jianxinliu.github.io](https://jianxinliu.github.io/)
+博客记的是实现过程：遇到什么问题、怎么改的、后来发现哪里不对。[jianxinliu.github.io](https://jianxinliu.github.io/)
 
 <br>
 
 <div align="center">
-<sub>有问题或想交流，开 issue 就行。</sub>
+<sub>有事开 issue。</sub>
 </div>
